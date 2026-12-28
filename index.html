@@ -1,76 +1,152 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+  <html lang="ru">
+
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>С Новым годом!</title>
-    <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-    <!-- Контейнер для снега — в самом начале -->
-    <div class="snow-container" id="snowContainer"></div>
+    <title>✨ С Новым годом! ✨</title>
+    <link rel="stylesheet" href="style.css">
 
-    <div class="container">
-        <h1>С Новым 2026 годом!</h1>
+  </head>
 
-        <div class="greeting">
-            Пусть Новый год принесет море радости и тепла близких, ясную цель на каждый день, уверенность и силу в решениях, вдохновение на новые свершения и вдохновение видеть мир с добротой. Пусть здоровье крепнет с каждым утром, гармония наполняет дом, улыбки и маленькие победы сопровождают повсюду, а тревоги уходят прочь. Пусть рядом будут поддержка и близкие, светлый настрой и ясность мыслей, чтобы каждый момент был наполнен теплом, уютом и любовью. Пусть новые встречи дарят приятные сюрпризы, а энергия и энтузиазм не покидают на протяжении всего года. Желаю простого и многообещающего года, в котором каждый день приносит радость, благодарность и мир в сердце.
+  <body>
+    <canvas id="snow"></canvas>
+    <canvas id="fx"></canvas>
+    <main>
+
+      <!-- HERO -->
+      <div class="hero">
+        <h1 class="glow-title">С Новым годом!</h1>
+        <p class="subtitle">Иногда самые тёплые вещи приходят неожиданно.<br>Возможно, именно тебе сейчас нужно немного
+          улыбки, тепла и веры в то, что впереди будет что-то хорошее.<br>Здесь тебя ждут маленькие чудеса. Не торопись —
+          каждое из них для тебя. 🎄</p>
+        <a class="down-arrow" href="#timer">⌄</a>
+      </div>
+
+      <!-- TIMER -->
+      <section id="timer">
+        <h2 class="sec">Когда начинается волшебство?</h2>
+        <div class="sec-sub">До Нового года осталось… А если он уже наступил — пусть волшебство длится весь год!</div>
+        <div class="timer-wrap">
+          <div class="digits">
+            <div class="digit-box">
+              <div class="num" id="d">0</div>
+              <div class="lbl">дней</div>
+            </div>
+            <div class="digit-box">
+              <div class="num" id="h">0</div>
+              <div class="lbl">часов</div>
+            </div>
+            <div class="digit-box">
+              <div class="num" id="m">0</div>
+              <div class="lbl">минут</div>
+            </div>
+            <div class="digit-box">
+              <div class="num" id="s">0</div>
+              <div class="lbl">секунд</div>
+            </div>
+          </div>
+          <p class="hint" id="afterNY" style="display:none">Волшебство уже наступило — пусть весь год будет как этот
+            вечер! ✨</p>
         </div>
+      </section>
 
-        <button id="startQuiz">Пройти новогоднюю викторину</button>
-
-        <div class="quiz-container" id="quiz">
-            <div class="question" id="q1">
-                1. Как звали девочку из мультфильма «Снегурочка» (1952)?
-            </div>
-            <div class="options">
-                <button class="option" data-q="1" data-ans="a">А) Купава</button>
-                <button class="option" data-q="1" data-ans="b">Б) Снегурочка</button>
-                <button class="option" data-q="1" data-ans="c">В) Леля</button>
-            </div>
-
-            <div class="question" id="q2">
-                2. В каком фильме звучала фраза: «Есть установка весело встретить Новый год»?
-            </div>
-            <div class="options">
-                <button class="option" data-q="2" data-ans="a">А) «Карнавальная ночь»</button>
-                <button class="option" data-q="2" data-ans="b">Б) «Ирония судьбы»</button>
-                <button class="option" data-q="2" data-ans="c">В) «Чародеи»</button>
-            </div>
-
-            <div class="question" id="q3">
-                3. Какой зверь был главным героем мультфильма «Ну, погоди!»?
-            </div>
-            <div class="options">
-                <button class="option" data-q="3" data-ans="a">А) Волк</button>
-                <button class="option" data-q="3" data-ans="b">Б) Заяц</button>
-                <button class="option" data-q="3" data-ans="c">В) Медведь</button>
-            </div>
-
-            <div class="question" id="q4">
-                4. Загадка: Без рук, без ног, а рисовать умеет. Что это?
-            </div>
-            <div class="options">
-                <button class="option" data-q="4" data-ans="a">А) Ветер</button>
-                <button class="option" data-q="4" data-ans="b">Б) Мороз</button>
-                <button class="option" data-q="4" data-ans="c">В) Дождь</button>
-            </div>
-
-            <div class="question" id="q5">
-                5. В каком городе происходит действие фильма «Ирония судьбы, или С лёгким паром!»?
-            </div>
-            <div class="options">
-                <button class="option" data-q="5" data-ans="a">А) Москва</button>
-                <button class="option" data-q="5" data-ans="b">Б) Ленинград</button>
-                <button class="option" data-q="5" data-ans="c">В) Киев</button>
-            </div>
-
-            <button id="checkAnswers">Проверить ответы</button>
-            <div class="result" id="result"></div>
-            <button class="restart-btn" id="restartBtn">Начать заново</button>
+      <!-- TREE -->
+      <section id="tree">
+        <h2 class="sec">На ёлке спрятаны пожелания</h2>
+        <div class="sec-sub">Коснись шариков — возможно, среди пожеланий окажется именно то, что тебе сейчас нужно. А
+          звезда хранит секрет ✨</div>
+        <div class="tree-zone">
+          <div class="tree">
+            <svg viewBox="0 0 280 340">
+              <polygon points="140,30 60,130 220,130" fill="#1d5c3a" />
+              <polygon points="140,80 40,200 240,200" fill="#226b44" />
+              <polygon points="140,140 20,290 260,290" fill="#2a7d50" />
+              <rect x="124" y="290" width="32" height="42" rx="4" fill="#7a4a21" />
+              <polygon points="140,25 148,55 118,55 140,75 162,55 132,55" fill="#ffd86b" opacity="0" />
+            </svg>
+            <div class="star" id="starTop">⭐</div>
+            <!-- шарики добавит скрипт -->
+          </div>
         </div>
-    </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="game">
+        <h2 class="sec">Мини-игра: «Лови подарки!»</h2>
+        <div class="sec-sub">Водите мышкой или пальцем, чтобы поймать падающие подарки 🎁<br>Каждые 5 пойманных —
+          рождественский эльф дарит тебе пожелание!</div>
+        <div class="game-box">
+          <div class="game-hud">Поймано: <span id="score">0</span></div>
+          <button class="stop-btn" id="stopBtn" style="display:none">⏹ Остановить игру</button>
+          <canvas id="gameCanvas"></canvas>
+          <div class="game-msg" id="gameStart">
+            <h3>🎅 Готов(а) ловить подарки?</h3>
+            <p>Подарки падают сверху — двигай корзинку и не упусти ни одного. Каждые 5 подарков = пожелание для тебя!</p>
+            <button class="btn" id="startBtn">Начать игру</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LETTER -->
+      <section id="letter">
+        <h2 class="sec">Письмо для тебя</h2>
+        <div class="sec-sub">Возможно, здесь есть слова, которые тебе сейчас важно услышать. Открой конверт 💌</div>
+        <div class="letter-wrap">
+          <div class="envelope" id="envelope">
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">💌</div>
+            <div class="letter-card">
+              <h3>Небольшое послание — для тебя</h3>
+              <p>Пусть новый год принесёт тебе то, чего по-настоящему хочется: тепло, смелость для новых шагов и удачу в
+                самых неожиданных местах.</p>
+              <p>Пусть дома будет уютно, в сердце — спокойно, а планы сбываются чаще, чем откладываются. И пусть даже
+                понедельники будут добрыми.</p>
+              <p>Если вдруг станет тяжело, вспомни: ты уже справлялся(лась) с тем, что когда-то казалось невозможным. Ты
+                заслуживаешь счастья не за достижения и не за то, что делаешь для других, а просто потому, что ты есть.
+              </p>
+              <p>Пусть будет больше поводов улыбаться, чем причин грустить. Береги себя — ты важнее, чем иногда думаешь.
+              </p>
+              <p class="sig">— С теплом. И с Новым годом ✨</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORACLE -->
+      <section id="oracle" class="oracle">
+        <h2 class="sec">Хрустальный шар предсказаний</h2>
+        <div class="sec-sub">Загадай желание и коснись шара. Посмотри, какое послание он приготовил именно для тебя 🔮
+        </div>
+        <div class="crystal" id="crystal">🔮</div>
+        <div class="oracle-answer" id="oracleAnswer"></div>
+      </section>
+
+      <section id="magic-choice" class="oracle">
+        <h2 class="sec">Какого чуда тебе хочется?</h2>
+        <div class="sec-sub">Выбери слово — и получи маленькое послание на эту тему ✨</div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn magic-word" data-word="Надежда">🌟 Надежда</button>
+          <button class="btn magic-word" data-word="Любовь">❤️ Любовь</button>
+          <button class="btn magic-word" data-word="Счастье">✨ Счастье</button>
+        </div>
+        <p class="oracle-answer show" id="wordAnswer" style="margin-top:24px">Твоё слово уже ждёт тебя. Выбери то, к чему
+          тянется сердце.</p>
+      </section>
+      <section id="finale" class="oracle">
+        <h2 class="sec">Кажется, ты открыл все чудеса…</h2>
+        <div class="sec-sub">Но напоследок здесь спрятано ещё одно послание. Нажми, когда будешь готов(а) 💫</div>
+        <button class="btn" id="finaleBtn">Открыть последнее чудо</button>
+        <div class="oracle-answer" id="finalAnswer" style="margin-top:24px"></div>
+      </section>
+      <footer>
+        Сделано с наилучшими пожеланиями ✨<br>
+        <span class="muted">Нажми в любом месте страницы — там будет фейерверк 🎆</span>
+      </footer>
+    </main>
 
     <script src="script.js"></script>
-</body>
+  </body>
+
 </html>
